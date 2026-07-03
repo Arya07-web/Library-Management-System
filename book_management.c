@@ -42,9 +42,8 @@ void book_management(){
 				printf("Invalid choice");
 				break;
 		}
-		getchar();
 		printf("\nDo you want to continue in book management(y/n): ");
-		scanf("%c",&choice);
+		scanf(" %c",&choice);
 		if(choice=='y' || choice=='Y')
 			flag=true;
 		else
@@ -59,32 +58,32 @@ void add_book(){
 	scanf("%d",&n);
 	
 	FILE *fp=NULL;
-	fp=fopen("Library.txt","a");
+	fp=fopen("library.txt","a");
 	
 	struct book *b=NULL;
 	b=(struct book*)malloc(n*sizeof(struct book));
 	
 	for(int i=0;i<n;i++){
 		printf("enter book id: ");
-		scanf("%d",&b->book_id);
-		fprintf(fp,"%d",b->book_id);
+		scanf("%d",&b[i].book_id);
+		fprintf(fp,"%d",b[i].book_id);
 		getchar();
 		
 		printf("enter book title: ");
-		//scanf("%s",b->book_title);
-		fgets(b->book_title,49,stdin);
-		b->book_title[strcspn(b->book_title, "\n")] = '\0';
-		fprintf(fp,",%s",b->book_title);
+		//scanf("%s",b[i].book_title);
+		fgets(b[i].book_title,49,stdin);
+		b[i].book_title[strcspn(b[i].book_title, "\n")] = '\0';
+		fprintf(fp,",%s",b[i].book_title);
 		
 		printf("enter book author name: ");
-		//scanf("%s",b->book_author);
-		fgets(b->book_author,29,stdin);
-		b->book_author[strcspn(b->book_author, "\n")] = '\0';
-		fprintf(fp,",%s",b->book_author);
+		//scanf("%s",b[i].book_author);
+		fgets(b[i].book_author,29,stdin);
+		b[i].book_author[strcspn(b[i].book_author, "\n")] = '\0';
+		fprintf(fp,",%s",b[i].book_author);
 		
 		printf("enter number of copies: ");
-		scanf("%d",&b->copies);
-		fprintf(fp,",%d",b->copies);
+		scanf("%d",&b[i].copies);
+		fprintf(fp,",%d",b[i].copies);
 		fputs("\n",fp);
 	}
 	printf("\nBook added successfully");
@@ -158,7 +157,7 @@ void search_book(){
 	int found=0;
 	
 	FILE *fp=NULL;
-	fp=fopen("Library.txt","r");
+	fp=fopen("library.txt","r");
 	
 	while(fgets(str,99,fp)){
 		sscanf(str,"%d,%49[^,],%29[^,],%d",&b.book_id,b.book_title,b.book_author,&b.copies);

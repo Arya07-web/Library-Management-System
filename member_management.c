@@ -19,13 +19,16 @@ void member_management(){
 	printf("Enter your phone number: ");
 	scanf("%lld",&search_phone);
 	getchar();
-	while(fgets(str,99,fp)){
-		sscanf(str,"%d,%99[^,],%lld",&member_id,m.member_name,&m.member_phone);
-		
-		if(strcmp(search_name,m.member_name)==0 && search_phone==m.member_phone){
-			printf("You are already a member of this library");
-			printf("\nYour member id= %d",member_id);
-			break;
+	m.member_name[0] = '\0';
+	if(fp!=NULL){
+		while(fgets(str,99,fp)){
+			sscanf(str,"%d,%99[^,],%lld",&member_id,m.member_name,&m.member_phone);
+			
+			if(strcmp(search_name,m.member_name)==0 && search_phone==m.member_phone){
+				printf("You are already a member of this library");
+				printf("\nYour member id= %d",member_id);
+				break;
+			}
 		}
 	}
 	member_id=member_id+1;
@@ -34,6 +37,6 @@ void member_management(){
 		printf("\nMember created successfully");
 		printf("\nYour member id= %d",member_id);
 	}
-	fclose(fp);
+	if(fp!=NULL) fclose(fp);
 	fclose(fptr);
 }
